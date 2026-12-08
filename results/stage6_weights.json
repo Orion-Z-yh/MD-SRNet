@@ -1,0 +1,18 @@
+{
+  "mode": "rank",
+  "models": [
+    "fbcnet_de",
+    "fbcnet_logbpde",
+    "eegnet_rank_lam1",
+    "d2_v2",
+    "riemann_fb"
+  ],
+  "weights": {
+    "fbcnet_de": 0.35,
+    "fbcnet_logbpde": 0.2,
+    "eegnet_rank_lam1": 0.15,
+    "d2_v2": 0.05,
+    "riemann_fb": 0.25
+  },
+  "source": "global_weight_scan_first_row"
+}
