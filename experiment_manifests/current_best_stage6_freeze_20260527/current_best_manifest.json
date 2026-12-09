@@ -1,0 +1,119 @@
+{
+  "name": "current_best_stage6_fbcnet_fusion",
+  "date": "2026-05-27",
+  "fusion": {
+    "tag": "stage6_two_fbcnet_with_stage5_rank_s005",
+    "mode": "rank",
+    "step": 0.05,
+    "weights": {
+      "fbcnet_de": 0.35,
+      "fbcnet_logbpde": 0.2,
+      "eegnet_rank_lam1": 0.15,
+      "d2_v2": 0.05,
+      "riemann_fb": 0.25
+    },
+    "oof_metrics": {
+      "acc_top4": 0.8583333333333333,
+      "bacc_top4": 0.8583333333333333,
+      "acc_05": 0.83125,
+      "bacc_05": 0.83125,
+      "auc": 0.9020920138888888,
+      "subject_auc": 0.8901041666666667,
+      "pairwise_rank_acc": 0.8901041666666667
+    }
+  },
+  "source_predictions": {
+    "oof": {
+      "fbcnet_de": "outputs/stage6_fbcnet_like/feature_fbcnet_like_de_all_sf8_h64_top4/val_trial_predictions.csv",
+      "fbcnet_logbpde": "outputs/stage6_fbcnet_like/feature_fbcnet_like_logbp_de_all_sf8_h64_top4/val_trial_predictions.csv",
+      "eegnet_rank_lam1": "outputs/stage5_ranking_loss/eegnet_rank_vec_lam1p0_tau1/finetune_all_trial_predictions.csv",
+      "d2_v2": "outputs/feature_direction2_ridge_subject_enhanced_v2/val_trial_predictions.csv",
+      "riemann_fb": "outputs/feature_riemann_filterbank_fixed_logreg_logreg/val_trial_predictions.csv"
+    }
+  },
+  "archived_training_arguments": {
+    "fbcnet_de": {
+      "feature_kind": "de",
+      "band_set": "all",
+      "spatial_filters": 8,
+      "temporal_kernel": 3,
+      "hidden_dim": 64,
+      "dropout": 0.45,
+      "batch_size": 64,
+      "epochs": 180,
+      "patience": 35,
+      "lr": 0.0008,
+      "weight_decay": 0.005,
+      "label_smoothing": 0.03,
+      "selection_metric": "top4",
+      "predict_test": true,
+      "random_state": 42,
+      "device": "cuda",
+      "tag": "de_all_sf8_h64_top4"
+    },
+    "fbcnet_logbpde": {
+      "feature_kind": "logbp_de",
+      "band_set": "all",
+      "spatial_filters": 8,
+      "temporal_kernel": 3,
+      "hidden_dim": 64,
+      "dropout": 0.45,
+      "batch_size": 64,
+      "epochs": 180,
+      "patience": 35,
+      "lr": 0.0008,
+      "weight_decay": 0.005,
+      "label_smoothing": 0.03,
+      "selection_metric": "top4",
+      "predict_test": true,
+      "random_state": 42,
+      "device": "cuda",
+      "tag": "logbp_de_all_sf8_h64_top4"
+    },
+    "eegnet_rank_lam1": {
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "chans": 30,
+      "samples": 2500,
+      "batch_size": 32,
+      "finetune_epochs": 140,
+      "finetune_patience": 25,
+      "freeze_epochs": 0,
+      "finetune_lr": 0.001,
+      "min_lr": 1e-05,
+      "dropout_rate": 0.25,
+      "kern_length": 125,
+      "f1": 8,
+      "d": 2,
+      "f2": 16,
+      "norm_rate": 0.25,
+      "ranking_loss_weight": 1.0,
+      "ranking_tau": 1.0,
+      "random_state": 2026,
+      "random_init_baseline": true,
+      "require_gpu": true
+    },
+    "d2_v2": {
+      "model": "ridge",
+      "feature_set": "subject_enhanced",
+      "tag": "ridge_subject_enhanced_v2",
+      "random_state": 42,
+      "ridge_alpha": 1.0
+    },
+    "riemann_fb": {
+      "model": "logreg",
+      "logreg_c": 0.1,
+      "random_state": 42,
+      "alignment": "none",
+      "shrinkage": "fixed",
+      "tag": "filterbank_fixed_logreg",
+      "predict_test": true,
+      "recompute_cov": true
+    }
+  }
+}

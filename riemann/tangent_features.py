@@ -59,3 +59,4 @@ def tangent_feature_names(band_names: list[str], n_channels: int) -> list[str]:
         for left, right in zip(tri[0], tri[1], strict=False):
             names.append(f"ts_{band}_c{left + 1:02d}_c{right + 1:02d}")
     return names
+

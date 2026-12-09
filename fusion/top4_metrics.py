@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 try:
-    from sklearn.metrics import accuracy_score, balanced_accuracy_score, roc_auc_score
+    from sklearn.metrics import accuracy_score, balanced_accuracy_score, f1_score, roc_auc_score
 except ImportError:
     def accuracy_score(y_true, y_pred) -> float:
         y_true_arr = np.asarray(y_true, dtype=int)
@@ -41,6 +41,17 @@ except ImportError:
             raise ValueError("Only one class present in y_true. ROC AUC score is not defined.")
         diff = pos[:, None] - neg[None, :]
         return float(((diff > 0).sum() + 0.5 * (diff == 0).sum()) / diff.size)
+
+    def f1_score(y_true, y_pred, zero_division=0) -> float:
+        y_true_arr = np.asarray(y_true, dtype=int)
+        y_pred_arr = np.asarray(y_pred, dtype=int)
+        true_positive = int(((y_true_arr == 1) & (y_pred_arr == 1)).sum())
+        false_positive = int(((y_true_arr == 0) & (y_pred_arr == 1)).sum())
+        false_negative = int(((y_true_arr == 1) & (y_pred_arr == 0)).sum())
+        denominator = 2 * true_positive + false_positive + false_negative
+        if denominator == 0:
+            return float(zero_division)
+        return float(2 * true_positive / denominator)
 
 
 EPS = 1e-6
@@ -198,8 +209,12 @@ def score_trials(df: pd.DataFrame, score_col: str, y_col: str | None = None) -> 
         "n_subject_blocks": float(df.groupby(score_group_cols(df), sort=False).ngroups),
         "acc_05": float(accuracy_score(y, pred_05)),
         "bacc_05": float(balanced_accuracy_score(y, pred_05)),
+        "f1_05": float(f1_score(y, pred_05, zero_division=0)),
         "acc_top4": float(accuracy_score(y, topk_df["pred_top4"].to_numpy(dtype=int))),
         "bacc_top4": float(balanced_accuracy_score(y, topk_df["pred_top4"].to_numpy(dtype=int))),
+        "f1_top4": float(
+            f1_score(y, topk_df["pred_top4"].to_numpy(dtype=int), zero_division=0)
+        ),
         "auc": auc,
         "subject_auc": subject_ranking_auc(df, score_col, y_col),
         "pairwise_rank_acc": pairwise_ranking_accuracy(df, score_col, y_col),
